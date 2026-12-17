@@ -47,8 +47,22 @@
         <label class="field-label" for="strength">CHANGE STRENGTH <b id="strengthValue">45%</b></label>
         <input id="strength" type="range" min="15" max="75" value="45">
         <div class="range-labels"><span>Keep closer to original</span><span>More creative changes</span></div>
+        <label class="field-label" for="mode">GENERATION MODE</label>
+        <select id="mode" class="api-input">
+          <option value="image">Image-to-image (edit uploaded photo)</option>
+          <option value="text">Text-to-image (create from prompt)</option>
+        </select>
+        <details class="backend-settings">
+          <summary>Connect free temporary GPU backend</summary>
+          <p class="muted">Paste the temporary API URL and key shown by your running backend notebook. Do not share your key.</p>
+          <label class="field-label" for="apiUrl">BACKEND URL</label>
+          <input id="apiUrl" class="api-input" type="url" placeholder="https://your-temporary-backend.example">
+          <label class="field-label" for="apiKey">BACKEND KEY</label>
+          <input id="apiKey" class="api-input" type="password" placeholder="Paste your private backend key">
+          <button id="saveBackend" class="text-button" type="button">Save on this device</button>
+        </details>
         <button id="generate" class="primary" type="button">✦ &nbsp; Generate image</button>
-        <p id="message" class="message" role="status">Upload a photo and add a prompt to get started.</p>
+        <p id="message" class="message" role="status">Connect a running backend, then upload a photo and add a prompt.</p>
       </div>
     </section>
 
@@ -57,7 +71,7 @@
       <div class="result-empty" id="resultEmpty">
         <div class="result-symbol">✧</div>
         <strong>Your creation will appear here</strong>
-        <span>Connect an image-generation backend to enable AI generation.</span>
+        <span>Connect your temporary GPU backend to generate an image.</span>
       </div>
       <img id="result" alt="Generated result" hidden>
       <a id="download" class="download" download="my-ai-image.png" hidden>Download image ↓</a>
