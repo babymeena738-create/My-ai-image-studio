@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101323">
+  <title>My AI Image Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brandmark">✦</div>
+      <div><strong>My AI Image Studio</strong><small>YOUR CREATIVE WORKSPACE</small></div>
+      <span class="status"><i></i> READY</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">IMAGE TO IMAGE · CREATIVE STUDIO</p>
+      <h1>Bring your ideas<br><span>into the picture.</span></h1>
+      <p class="intro">Upload a photo, describe the change, and prepare your image transformation.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="panel upload-panel">
+        <div class="section-head"><div><span class="step">01</span><h2>Your photo</h2></div><span class="muted">JPG · PNG · WEBP</span></div>
+        <label class="dropzone" id="dropzone" for="photo">
+          <input id="photo" type="file" accept="image/png,image/jpeg,image/webp">
+          <div id="uploadPrompt" class="upload-prompt">
+            <div class="upload-icon">＋</div>
+            <strong>Choose an image</strong>
+            <span>Tap to upload from your device</span>
+          </div>
+          <img id="preview" alt="Selected photo preview" hidden>
+        </label>
+        <button class="text-button" id="removePhoto" type="button" hidden>Remove photo</button>
+      </div>
+
+      <div class="panel prompt-panel">
+        <div class="section-head"><div><span class="step">02</span><h2>Describe your edit</h2></div></div>
+        <label class="field-label" for="prompt">YOUR PROMPT</label>
+        <textarea id="prompt" rows="5" placeholder="Example: Turn this into a cinematic rainy-day portrait, natural wet hair, soft dramatic lighting, realistic photography..."></textarea>
+        <div class="prompt-tools">
+          <span class="muted">Be clear about the look, setting and lighting.</span>
+          <button id="clearPrompt" class="text-button" type="button">Clear</button>
+        </div>
+        <label class="field-label" for="strength">CHANGE STRENGTH <b id="strengthValue">45%</b></label>
+        <input id="strength" type="range" min="15" max="75" value="45">
+        <div class="range-labels"><span>Keep closer to original</span><span>More creative changes</span></div>
+        <button id="generate" class="primary" type="button">✦ &nbsp; Generate image</button>
+        <p id="message" class="message" role="status">Upload a photo and add a prompt to get started.</p>
+      </div>
+    </section>
+
+    <section class="panel result-panel">
+      <div class="section-head"><div><span class="step">03</span><h2>Your result</h2></div><span class="muted">OUTPUT PREVIEW</span></div>
+      <div class="result-empty" id="resultEmpty">
+        <div class="result-symbol">✧</div>
+        <strong>Your creation will appear here</strong>
+        <span>Connect an image-generation backend to enable AI generation.</span>
+      </div>
+      <img id="result" alt="Generated result" hidden>
+      <a id="download" class="download" download="my-ai-image.png" hidden>Download image ↓</a>
+    </section>
+
+    <footer>
+      <span>MY AI IMAGE STUDIO</span>
+      <span>Images are previewed in your browser. This static site does not upload or store them.</span>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
